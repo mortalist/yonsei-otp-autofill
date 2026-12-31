@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>연세 OTP 설정</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.6 system-ui, sans-serif; max-width: 480px; margin: 48px auto; padding: 0 16px; }
+  h1 { font-size: 22px; }
+  input[type=password] { width: 100%; box-sizing: border-box; padding: 10px; font: inherit; }
+  button { font: inherit; padding: 8px 16px; margin: 12px 8px 0 0; }
+  #code { font: 600 28px ui-monospace, monospace; letter-spacing: 4px; }
+</style>
+</head>
+<body>
+  <h1>OTP 자동 입력 for Yonsei (비공식)</h1>
+  <form id="form">
+    <label for="secret">Google OTP 설정키 (Base32)</label>
+    <input type="password" id="secret" autocomplete="off" spellcheck="false">
+    <button type="submit">저장</button>
+    <button type="button" id="remove">키 삭제</button>
+  </form>
+  <p id="status" role="status"></p>
+  <div id="saved" hidden>
+    <p><label><input type="checkbox" id="enabled"> 자동 입력 사용</label></p>
+    <p>현재 번호 (휴대폰 앱과 같아야 합니다)<br><span id="code"></span></p>
+  </div>
+  <p><small>키는 이 Chrome 프로필에만 평문으로 저장되고 외부로 전송되지 않습니다. 공용 PC에서는 사용하지 마세요. 연세대학교가 만들거나 승인한 프로그램이 아닙니다.</small></p>
+  <script src="totp.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

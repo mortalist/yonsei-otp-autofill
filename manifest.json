@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "OTP 자동 입력 for Yonsei (비공식)",
+  "version": "1.0.0",
+  "description": "연세 통합로그인 2차 인증에서 내 Google OTP 번호를 자동으로 입력합니다. 연세대학교와 무관한 비공식 도구입니다.",
+  "minimum_chrome_version": "102",
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "permissions": ["storage"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://ninfra.yonsei.ac.kr/sso5/yonsei/user/mfa/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": { "default_title": "연세 OTP 설정" },
+  "options_ui": { "page": "options.html", "open_in_tab": true }
+}
